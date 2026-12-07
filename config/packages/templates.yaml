@@ -3,7 +3,7 @@ template:
       - platform: homeassistant
         event: start
       - platform: time_pattern
-        minutes: "/30" # every 30 minutes
+        hours: "/6" # every 30 minutes
       - platform: event
         event_type: event_template_reloaded
     action:
