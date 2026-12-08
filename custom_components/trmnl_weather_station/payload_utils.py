@@ -78,26 +78,44 @@ def create_entity_payload(
 #            payload["i"] = icon
 #            _LOGGER.debug("Added icon '%s' for entity %s", icon, state.entity_id)
 
-    if "battery_percent" in state.attributes:
-        battery = state.attributes.get("battery_percent")
-        if battery is not None and float(battery) < 25:
-            payload["bat"] = round_sensor_value(battery, decimal_places)
+    battery = state.attributes.get("battery_percent")
+    if battery is not None and float(battery) < 25:
+        payload["bat"] = round_sensor_value(battery, decimal_places)
 
-    if "device_class" in state.attributes:
-        payload["dc"] = state.attributes.get("device_class")
-        if payload["dc"] == "humidity":
+    device_class = state.attributes.get("device_class")
+    if device_class is not None:
+        payload["dc"] = device_class
+        if device_class == 'humidity':
             payload["dc"] = "water-percent"
 
-        if payload["dc"] == "wind_speed":
+        if device_class == 'wind_speed':
             payload["dc"] = "weather-windy"
 
-        if payload["dc"] == "precipitation_intensity":
+        if device_class == 'precipitation_intensity':
             payload["dc"] = "weather-rainy"
 
-        if payload["dc"] == "thermometer":
+        if device_class == 'thermometer':
             payload["dc"] = "tm"
 
-        if payload["dc"] == "temperature":
+        if device_class == 'temperature':
+            payload["dc"] = "tm"
+
+    custom_label = state.attributes.get("custom_label")
+    if custom_label is not None:
+        payload["dc"] = custom_label
+        if custom_label == 'humidity':
+            payload["dc"] = "water-percent"
+
+        if custom_label == 'wind_speed':
+            payload["dc"] = "weather-windy"
+
+        if custom_label == 'precipitation_intensity':
+            payload["dc"] = "weather-rainy"
+
+        if custom_label == 'thermometer':
+            payload["dc"] = "tm"
+
+        if custom_label == 'temperature':
             payload["dc"] = "tm"
 
     if "temperature" in state.attributes:
