@@ -3,7 +3,7 @@ template:
       - platform: homeassistant
         event: start
       - platform: time_pattern
-        minutes: "/30" # every 30 minutes
+        hours: "/6" # every 30 minutes
       - platform: event
         event_type: event_template_reloaded
     action:
@@ -99,13 +99,13 @@ template:
         state: >
           {{ fc_daily['weather.zuhause'].forecast[:7] | map(attribute='temperature') | list | min }}
         attributes:
-          device_class: "td"
+          custom_label: "td"
       - name: MaxHighWeekly
         unique_id: sensor.maxtemp
         state: >
           {{ fc_daily['weather.zuhause'].forecast[:7] | map(attribute='temperature') | list | max }}
         attributes:
-          device_class: "tu"
+          custom_label: "tu"
   - sensor:
     - name: 'Next Sunrise'
       unique_id: sensor.nextsunrise
@@ -113,28 +113,28 @@ template:
       state: >
         {{ as_timestamp(states.sun.sun.attributes.next_rising) | timestamp_custom(' %I:%M %p') | replace(" 0", "") }}
       attributes:
-        device_class: "weather-sunset-up"
+        custom_label: "weather-sunset-up"
     - name: 'Next Sunset'
       unique_id: sensor.nextsunset
       icon: mdi:weather-sunset-down
       state: >
         {{ as_timestamp(states.sun.sun.attributes.next_setting) | timestamp_custom(' %I:%M %p') | replace(" 0", "") }}
       attributes:
-        device_class: "weather-sunset-down"
+        custom_label: "weather-sunset-down"
     - name: 'Current Temperature'
       unique_id: sensor.current_temperature
       icon: mdi:thermometer
       state: >
         {{ state_attr('weather.zuhause', 'temperature') }}
       attributes:
-        device_class: "thermometer"
+        custom_label: "thermometer"
     - name: 'Current Temperature Unit'
       icon: mdi:temperature-celsius
       unique_id: sensor.current_temperature_unit
       state: >
         {{ state_attr('weather.zuhause', 'temperature_unit') }}
       attributes:
-        device_class: "thermometer-celsius"
+        custom_label: "thermometer-celsius"
     - name: "Current Weather"
       unique_id: sensor.current_weather
       icon: mdi:cloud-outline
@@ -217,5 +217,4 @@ template:
           {% set degree = states('sensor.zuhause_wind_bearing')|float %}
           {{ direction[((degree+11.25)/22.5)|int] }}
       attributes:
-        device_class: "weather-windy-variant"
-
+        custom_label: "weather-windy-variant"
